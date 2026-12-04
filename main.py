@@ -9,7 +9,7 @@
 #   - Enter: an asset's close is up more than 1.5% over the last 5 candles AND the latest
 #     candle closed up. Buy 40% of total holdings.
 #   - Exit a position on the first of: price more than 2% below its peak since entry
-#     (trailing stop), the last 4 candles down more than 1%, held 48 steps (12 h), or total
+#     (trailing stop), the last 4 candles down more than 1%, held 36 steps (9 h), or total
 #     equity more than 2.5% below its running peak. Sell 100% (the whole position).
 #   - Guards: open no new position while equity is more than 1.5% below its peak, or after
 #     step 280 of the 288-step window (too little time left for a trend to pay its fee).
@@ -43,7 +43,7 @@ TRAIL_DEN = 100
 EXIT_K = 4       # reversal exit: EXIT_K-candle return under -EXIT_NUM / EXIT_DEN = -1%
 EXIT_NUM = 1
 EXIT_DEN = 100
-MAXHOLD = 48     # maximum hold, in steps (12 hours)
+MAXHOLD = 36     # maximum hold, in steps (9 hours)
 DD_STOP_NUM = 15    # stop opening while equity is over DD_STOP_NUM / 1000 = 1.5% off peak
 DD_STOP_DEN = 1000
 DD_FLAT_NUM = 25    # flatten positions when equity is over DD_FLAT_NUM / 1000 = 2.5% off peak

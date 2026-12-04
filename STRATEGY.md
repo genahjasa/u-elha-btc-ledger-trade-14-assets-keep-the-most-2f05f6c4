@@ -40,7 +40,7 @@ it holds and never asks for a buy it cannot pay for.
 1. **Trailing stop:** the close falls more than **2%** below the highest close since
    entry — a losing trade is cut at roughly 2% of the position plus fees;
 2. **Momentum reversal:** the last 4 candles are down more than **1%**;
-3. **Time:** the position has been held **48 steps** (12 hours) — a trend that has not
+3. **Time:** the position has been held **36 steps** (9 hours) — a trend that has not
    paid by then is not going to;
 4. **Equity drawdown guard:** total equity falls more than **2.5%** below its running
    peak — everything is flattened.
@@ -60,8 +60,16 @@ it holds and never asks for a buy it cannot pay for.
 They are few, round, and chosen on the practice window as a broad plateau, not a
 sharp peak: entry thresholds of 1.5–3% over 4–5 candles, trailing stops of 1.5–2%,
 and sizes of 25–40% all score within a few tenths of a percent of each other, and
-the chosen set is near the middle of that plateau. Split-half checks (first 144
-steps vs last 144) show the same profile in both halves: roughly flat in choppy
+the chosen set is near the middle of that plateau. The hold cap was shortened from
+48 steps (12 h) to 36 steps (9 h) on 2026-12-04 after re-grading: 36 steps scores
+1,040,501,642,609 pBTC vs 1,037,442,131,903 at 48 steps, with the first half of the
+window unchanged and the second half slightly better — a 15-minute momentum trade
+that has not paid in 9 hours is not going to, and the shorter cap cuts exposure to
+the late-window drift-down. Hold caps of 30–48 steps all score within ~0.5% of
+each other, so 36 is a round point on the plateau, not a fitted peak (42 steps
+scores marginally higher still, but 10.5 hours is not a round choice and picking
+the sweep maximum would be fitting the practice window). Split-half checks (first
+144 steps vs last 144) show the same profile in both halves: roughly flat in choppy
 stretches (score ≈ 0.995) and gaining in trending stretches (score ≈ 1.035), with
 worst drawdown under 2% in each half. The final window is unseen future data, so
 the bot deliberately does not fit the practice window any tighter than this.
@@ -70,7 +78,7 @@ the bot deliberately does not fit the practice window any tighter than this.
 
 | | Score (pBTC) | Final BTC | Worst drawdown | Trades |
 |---|---|---|---|---|
-| This bot | 1,037,442,131,903 | 1.055487 | 1.7095% | 11 |
+| This bot | 1,040,501,642,609 | 1.058231 | 1.6753% | 11 |
 | Momentum baseline | 620,892,344,722 | 0.787967 | 21.2032% | 440 |
 | Hold-only | 1,000,000,000,000 | 1.000000 | 0% | 0 (no prize) |
 
